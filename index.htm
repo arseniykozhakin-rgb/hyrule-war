@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE LEGEND OF ZELDA: Война за Хайрул</title>
 <style>
-:root{--bg:#101b17;--panel:#1d3027;--panel2:#294235;--gold:#e6c477;--text:#f4ebd2;--muted:#bdc8b9;--red:#8d4840;--green:#4d795d;--blue:#416d83}
+:root{--bg:#101b17;--panel:#1d3027;--gold:#e6c477;--text:#f4ebd2;--muted:#bdc8b9}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at top,#385442,#101b17 70%);color:var(--text);font:16px/1.5 Georgia,serif}
 button,select,input{font:inherit}
@@ -22,7 +22,7 @@ p{margin:8px 0}
 .eyebrow{text-transform:uppercase;letter-spacing:3px;color:#c5b17b;font-size:12px}
 .subtitle{color:var(--muted)}
 .hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.hero-card{background:#13231b;border:1px solid #52664c;border-radius:12px;padding:13px;cursor:pointer;min-height:235px;text-align:center}
+.hero-card{background:#13231b;border:1px solid #52664c;border-radius:12px;padding:13px;cursor:pointer;min-height:150px;text-align:center}
 .hero-card.selected{outline:3px solid var(--gold);background:#334b37}
 .hero-card h3{margin:3px 0 6px}
 .hero-card small{color:var(--muted);display:block;line-height:1.45}
@@ -33,6 +33,17 @@ p{margin:8px 0}
 .storybox,.rulebox{background:#14241c;border-left:4px solid var(--gold);padding:16px;border-radius:8px;margin:15px 0}
 .rulegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .rule{background:#15271e;padding:12px;border:1px solid #465b43;border-radius:9px}
+.hidden{display:none!important}
+.hint{font-size:12px;color:var(--muted)}
+.room-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.bot-choice{grid-column:1/-1;border-color:#a58d56;background:linear-gradient(135deg,#263e31,#17271f)}
+.room-box{background:#14241c;border:1px solid #52664c;border-radius:12px;padding:16px}
+.room-code{font-size:clamp(28px,6vw,40px);letter-spacing:7px;color:var(--gold);font-weight:bold;text-align:center;padding:10px;min-height:65px}
+.room-status{background:#102019;border-radius:8px;padding:10px;margin-top:10px;color:var(--muted);min-height:42px}
+.room-player-list{margin-top:10px;color:var(--muted);font-size:13px}
+.code-panel{border:2px solid var(--gold);background:#0e1a14;border-radius:12px;padding:16px;margin-top:18px;text-align:center}
+.code-panel h2{margin-bottom:4px}
+.code-panel .room-code{font-size:38px}
 .game{max-width:1450px;margin:auto;padding:14px;display:grid;grid-template-columns:260px minmax(420px,1fr) 285px;gap:13px}
 .panel{background:linear-gradient(145deg,#263d31,#17271f);border:1px solid #776743;border-radius:13px;padding:14px;min-width:0}
 .panel h2{font-size:20px}
@@ -44,7 +55,7 @@ p{margin:8px 0}
 .map-scroll{overflow:auto;padding:12px 0}
 .map{min-width:480px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .hexrow{display:flex;gap:3px}
-.tile{width:76px;height:68px;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);border:0;border-radius:0;padding:4px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;font:11px/1.1 Georgia;color:white;background:#54704b;filter:drop-shadow(0 2px 2px #0008)}
+.tile{width:76px;height:68px;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);border:0;padding:4px 2px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;font:11px/1.1 Georgia;color:white;background:#54704b}
 .tile span{font-size:17px}
 .tile small{font-size:9px}
 .tile.ally{background:#34735b}
@@ -61,215 +72,207 @@ p{margin:8px 0}
 .log p{border-bottom:1px solid #263a2d;padding-bottom:5px;margin:0 0 6px}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tag{border:1px solid #887443;color:var(--gold);padding:4px 9px;border-radius:20px;font-size:12px}
-.hint{font-size:12px;color:var(--muted)}
-.hidden{display:none!important}
 .modalback{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
 .modal{max-width:600px;width:100%;background:#20372a;border:1px solid var(--gold);border-radius:15px;padding:22px}
 .footer{text-align:center;color:#9eac9d;font-size:11px;padding:10px}
-.room-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.room-box{background:#14241c;border:1px solid #52664c;border-radius:12px;padding:16px}
-.room-code{font-size:30px;letter-spacing:7px;color:var(--gold);font-weight:bold;text-align:center;padding:10px}
-.room-status{background:#102019;border-radius:8px;padding:10px;margin-top:10px;color:var(--muted);min-height:42px}
-.room-player-list{margin-top:10px;color:var(--muted);font-size:13px}
-@media(max-width:1050px){.game{grid-template-columns:1fr 1fr}.centerpanel{grid-column:1/-1;grid-row:1}.leftpanel{grid-column:1}.rightpanel{grid-column:2}}
-@media(max-width:650px){
- .hero-grid{grid-template-columns:1fr 1fr}
- .rulegrid,.room-actions{grid-template-columns:1fr}
- .game{display:flex;flex-direction:column;padding:8px}
- .tile{width:67px;height:61px}
- .map{min-width:430px}
- .panel{padding:11px}
-}
+@media(max-width:650px){.room-actions{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 1fr}.rulegrid{grid-template-columns:1fr}.game{display:flex;flex-direction:column;padding:8px}.tile{width:67px;height:61px}.map{min-width:430px}.panel{padding:11px}}
+@media(min-width:651px) and (max-width:1050px){.game{grid-template-columns:1fr 1fr}.centerpanel{grid-column:1/-1;grid-row:1}}
 </style>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
 
-<!-- ЭКРАН 0: КОМНАТЫ -->
+<!-- ГЛАВНОЕ МЕНЮ -->
 <section id="roomScreen" class="screen">
- <div class="intro">
-  <div class="eyebrow">Кооперативная стратегия · 2–4 игрока</div>
-  <h1>THE LEGEND OF ZELDA:<br>ВОЙНА ЗА ХАЙРУЛ</h1>
-  <p class="subtitle">Создайте комнату и пригласите друзей по коду или присоединитесь к уже созданной комнате.</p>
+<div class="intro">
+<div class="eyebrow">Кооперативная стратегия · 2–4 игрока</div>
+<h1>THE LEGEND OF ZELDA:<br>ВОЙНА ЗА ХАЙРУЛ</h1>
+<p class="subtitle">Выберите режим игры.</p>
 
-  <div class="room-actions">
-   <div class="room-box">
-    <h2>Создать комнату</h2>
-    <p class="hint">Вы станете ведущим и будете управлять общей игрой.</p>
-    <button id="createRoom" class="primary">Создать комнату</button>
-   </div>
+<div class="room-actions">
+<div class="room-box">
+<h2>🌐 Создать комнату</h2>
+<p class="hint">Вы станете ведущим. Код комнаты появится сразу после создания.</p>
+<button id="createRoom" class="primary">Создать комнату</button>
+</div>
 
-   <div class="room-box">
-    <h2>Присоединиться</h2>
-    <p class="hint">Введите шестизначный код, который прислал ведущий.</p>
-    <input id="joinCode" maxlength="6" autocomplete="off" placeholder="КОД КОМНАТЫ" style="width:100%;padding:12px;border-radius:8px;margin:5px 0 10px;text-transform:uppercase">
-    <button id="joinRoom" class="secondary">Войти в комнату</button>
-   </div>
-  </div>
+<div class="room-box">
+<h2>🔑 Войти в комнату</h2>
+<p class="hint">Введите код, который прислал ведущий.</p>
+<input id="joinCode" maxlength="6" autocomplete="off" placeholder="КОД КОМНАТЫ" style="width:100%;padding:12px;border-radius:8px;margin:5px 0 10px;text-transform:uppercase">
+<button id="joinRoom" class="secondary">Войти в комнату</button>
+</div>
 
-  <div class="room-box">
-   <b>Код комнаты</b>
-   <div id="roomCodeDisplay" class="room-code">------</div>
-   <div id="roomStatus" class="room-status">Создайте комнату или введите код. Для онлайн-игры сначала настройте Supabase.</div>
-   <div id="roomPlayers" class="room-player-list"></div>
-   <div class="actions-row">
-    <button id="copyRoomCode" class="secondary" disabled>Скопировать код</button>
-    <button id="continueRoom" class="primary" disabled>К выбору героев →</button>
-   </div>
-  </div>
-  <p class="hint">Один игрок создаёт комнату и становится ведущим; остальные подключаются по коду.</p>
- </div>
+<div class="room-box bot-choice">
+<h2>🤖 Играть с ботом</h2>
+<p class="hint">Выберите героя, а компьютер станет вашим напарником.</p>
+<button id="playBots" class="primary">Играть с ботом</button>
+</div>
+</div>
+
+<div class="code-panel">
+<h2>КОД КОМНАТЫ</h2>
+<div id="roomCodeDisplay" class="room-code">------</div>
+<div id="roomStatus" class="room-status">Создайте комнату или введите код.</div>
+<div id="roomPlayers" class="room-player-list"></div>
+<div class="actions-row" style="justify-content:center">
+<button id="copyRoomCode" class="secondary" disabled>Скопировать код</button>
+<button id="continueRoom" class="primary" disabled>К выбору героев →</button>
+</div>
+</div>
+<p class="hint">Ведущий должен оставаться в игре, пока играют остальные.</p>
+</div>
 </section>
 
-<!-- ЭКРАН 1: ВЫБОР ГЕРОЕВ -->
+<!-- ВЫБОР ГЕРОЕВ -->
 <section id="selectScreen" class="screen hidden">
- <div class="intro">
-  <div class="eyebrow">Кооперативная настольная стратегия · 2–4 игрока</div>
-  <h1>THE LEGEND OF ZELDA:<br>ВОЙНА ЗА ХАЙРУЛ</h1>
-  <p class="subtitle">Соберите отряд героев, объедините армии и защитите королевство от надвигающейся тьмы.</p>
-  <h2>1. Выберите героев команды</h2>
-  <p class="hint">Выберите от 2 до 4 разных персонажей. Игроки управляют общей армией и вместе побеждают или проигрывают.</p>
-  <label>Количество игроков:
-   <select id="playerCount">
-    <option value="2">2 игрока</option>
-    <option value="3">3 игрока</option>
-    <option value="4">4 игрока</option>
-   </select>
-  </label>
-  <div id="heroGrid" class="hero-grid"></div>
-  <div class="actions-row"><button id="toStory" class="primary">Продолжить →</button></div>
- </div>
+<div class="intro">
+<div class="eyebrow">Кооперативная стратегия</div>
+<h1>ВОЙНА ЗА ХАЙРУЛ</h1>
+<h2>Выберите героев команды</h2>
+<p class="hint" id="selectionHint">Выберите от 2 до 4 персонажей.</p>
+<label id="playerCountWrap">Количество игроков:
+<select id="playerCount">
+<option value="2">2 игрока</option>
+<option value="3">3 игрока</option>
+<option value="4">4 игрока</option>
+</select>
+</label>
+<div id="heroGrid" class="hero-grid"></div>
+<div class="actions-row">
+<button id="toStory" class="primary">Продолжить →</button>
+</div>
+</div>
 </section>
 
-<!-- ЭКРАН 2: ПРЕДЫСТОРИЯ -->
+<!-- ПРЕДЫСТОРИЯ -->
 <section id="storyScreen" class="screen hidden">
- <div class="intro">
-  <div class="eyebrow">Глава I · Тень над королевством</div>
-  <h1>Предыстория</h1>
-  <div class="storybox">
-   <p>Давным-давно Хайрул жил в мире. Леса хранили древние тайны, горы укрывали города горонов, а воды озера Хайлия давали жизнь всему королевству.</p>
-   <p>Но из пустынь Герудо поднялся могущественный военачальник Ганондорф. Он ищет три духовных камня — древние реликвии, способные открыть путь к силе, скрытой в сердце Хайрула.</p>
-   <p>Принцесса Зельда почувствовала приближение беды и призвала на помощь тех, кто способен объединить народы королевства. Линк, Шейк, Даруния, Импа, Руто и сама Зельда должны пройти через опасные земли, собрать духовные камни и остановить наступление тьмы.</p>
-   <p><b>Теперь судьба Хайрула зависит от вашей команды.</b> У вас есть немного времени: чем дольше длится поход, тем сильнее становится армия Ганондорфа.</p>
-  </div>
-  <h3>Ваша команда</h3>
-  <div id="storyTeam" class="teamitem"></div>
-  <div class="actions-row">
-   <button id="backToSelect" class="secondary">← Назад</button>
-   <button id="toRules" class="primary">Читать правила →</button>
-  </div>
- </div>
+<div class="intro">
+<div class="eyebrow">Глава I · Тень над королевством</div>
+<h1>Предыстория</h1>
+<div class="storybox">
+<p>Давным-давно Хайрул жил в мире. Леса хранили древние тайны, горы укрывали города горонов, а воды озера Хайлия давали жизнь всему королевству.</p>
+<p>Но из пустынь Герудо поднялся могущественный военачальник Ганондорф. Он ищет три духовных камня — древние реликвии, способные открыть путь к силе, скрытой в сердце Хайрула.</p>
+<p>Принцесса Зельда призвала на помощь тех, кто способен объединить народы королевства. Теперь судьба Хайрула зависит от вашей команды.</p>
+</div>
+<h3>Ваша команда</h3>
+<div id="storyTeam" class="teamitem"></div>
+<div class="actions-row">
+<button id="backToSelect" class="secondary">← Назад</button>
+<button id="toRules" class="primary">Читать правила →</button>
+</div>
+</div>
 </section>
 
-<!-- ЭКРАН 3: ПРАВИЛА -->
+<!-- ПРАВИЛА -->
 <section id="rulesScreen" class="screen hidden">
- <div class="intro">
-  <div class="eyebrow">Глава II · Как играть</div>
-  <h1>Правила игры</h1>
-  <div class="rulegrid">
-   <div class="rule"><h3>Цель</h3>Найдите 3 духовных камня, подготовьтесь к финальному испытанию и победите Ганондорфа.</div>
-   <div class="rule"><h3>Раунд</h3>В начале раунда команда получает 6 очков действий. После действий происходит событие и проверка угроз.</div>
-   <div class="rule"><h3>Действия</h3>Перемещение — 1 ОД; исследование — 1 ОД; бой — 1 ОД; найм 2 мечников — 2 ОД и 3 рупии; укрепление — 2 ОД и 2 рупии; лечение — 2 ОД и 2 рупии.</div>
-   <div class="rule"><h3>Сражения</h3>Бросьте виртуальный кубик. К результату добавляются сила героя и поддержка армии. Если итог не ниже защиты врага — победа.</div>
-   <div class="rule"><h3>Ресурсы</h3>Рупии нужны для найма и укреплений. Сердца — общий запас здоровья команды. Духовные камни нужны для финала.</div>
-   <div class="rule"><h3>Ганондорф</h3>Он пробуждается после 6-го раунда или сразу после сбора 3 духовных камней. После этого можно атаковать Башню Ганона.</div>
-   <div class="rule"><h3>Поражение</h3>Команда проигрывает, если общий запас сердец падает до 0 или шкала тьмы достигает 10.</div>
-   <div class="rule"><h3>Кооперация</h3>Все герои — одна команда. Ресурсы, армия, победа и поражение общие.</div>
-  </div>
-  <div class="rulebox"><b>Совет:</b> исследуйте леса, горы и особые места. Не тратьте все очки действий сразу — иногда укрепление и лечение важнее нападения.</div>
-  <div class="actions-row">
-   <button id="backToStory" class="secondary">← Назад</button>
-   <button id="startGame" class="primary">Начать игру →</button>
-  </div>
- </div>
+<div class="intro">
+<div class="eyebrow">Глава II · Как играть</div>
+<h1>Правила игры</h1>
+<div class="rulegrid">
+<div class="rule"><h3>Цель</h3>Найдите 3 духовных камня и победите Ганондорфа.</div>
+<div class="rule"><h3>Раунд</h3>В начале раунда команда получает 6 очков действий.</div>
+<div class="rule"><h3>Действия</h3>Перемещение, исследование и бой — 1 ОД. Найм, укрепление и лечение — 2 ОД.</div>
+<div class="rule"><h3>Ресурсы</h3>Рупии нужны для найма и укреплений. Сердца — общий запас здоровья.</div>
+<div class="rule"><h3>Ганондорф</h3>Пробуждается после 6-го раунда или сбора трёх духовных камней.</div>
+<div class="rule"><h3>Поражение</h3>Команда проигрывает при 0 сердец или 10 единицах тьмы.</div>
+</div>
+<div class="rulebox"><b>Совет:</b> исследуйте леса, горы и особые места. Берегите ресурсы.</div>
+<div class="actions-row">
+<button id="backToStory" class="secondary">← Назад</button>
+<button id="startGame" class="primary">Начать игру →</button>
+</div>
+</div>
 </section>
 
-<!-- ЭКРАН 4: ИГРОВОЕ ПОЛЕ -->
+<!-- ИГРОВОЕ ПОЛЕ -->
 <div id="gameScreen" class="hidden">
- <header style="text-align:center;padding:12px;border-bottom:1px solid #6f603e">
-  <h1>ВОЙНА ЗА ХАЙРУЛ</h1>
-  <div class="subtitle">Объединитесь, чтобы остановить Ганондорфа</div>
- </header>
- <main class="game">
-  <section class="panel leftpanel">
-   <h2>Королевство</h2>
-   <div class="stats">
-    <div class="stat">Раунд<b id="round">1</b></div>
-    <div class="stat">Очки действий<b id="ap">6</b></div>
-    <div class="stat">Рупии<b id="rupees">8</b></div>
-    <div class="stat">Сердца<b id="hearts">8</b></div>
-    <div class="stat">Камни<b id="stones">0 / 3</b></div>
-    <div class="stat">Тьма<b id="dark">0 / 10</b></div>
-   </div>
-   <h3>Герои команды</h3>
-   <div id="teamPanel"></div>
-   <h3>Общая армия</h3>
-   <div class="stats">
-    <div class="stat">Мечники<b id="swords">4</b></div>
-    <div class="stat">Лучники<b id="archers">2</b></div>
-    <div class="stat">Тяжёлые<b id="heavies">1</b></div>
-    <div class="stat">Крепости<b id="forts">0</b></div>
-   </div>
-   <h3>Действия</h3>
-   <div class="actiongrid">
-    <button data-act="move">Переместить · 1 ОД</button>
-    <button data-act="explore">Исследовать · 1 ОД</button>
-    <button data-act="battle">Сражаться · 1 ОД</button>
-    <button data-act="recruit">Найм · 2 ОД</button>
-    <button data-act="fortify">Укрепить · 2 ОД</button>
-    <button data-act="heal">Лечение · 2 ОД</button>
-   </div>
-   <p class="hint" id="actionHint">Выберите территорию на карте, затем действие.</p>
-   <button id="endRound" style="width:100%;margin-top:8px">Завершить раунд</button>
-  </section>
+<header style="text-align:center;padding:12px;border-bottom:1px solid #6f603e">
+<h1>ВОЙНА ЗА ХАЙРУЛ</h1>
+<div class="subtitle">Объединитесь, чтобы остановить Ганондорфа</div>
+</header>
+<main class="game">
+<section class="panel leftpanel">
+<h2>Королевство</h2>
+<div class="stats">
+<div class="stat">Раунд<b id="round">1</b></div>
+<div class="stat">Очки действий<b id="ap">6</b></div>
+<div class="stat">Рупии<b id="rupees">8</b></div>
+<div class="stat">Сердца<b id="hearts">8</b></div>
+<div class="stat">Камни<b id="stones">0 / 3</b></div>
+<div class="stat">Тьма<b id="dark">0 / 10</b></div>
+</div>
+<h3>Герои команды</h3>
+<div id="teamPanel"></div>
+<h3>Общая армия</h3>
+<div class="stats">
+<div class="stat">Мечники<b id="swords">4</b></div>
+<div class="stat">Лучники<b id="archers">2</b></div>
+<div class="stat">Тяжёлые<b id="heavies">1</b></div>
+<div class="stat">Крепости<b id="forts">0</b></div>
+</div>
+<h3>Действия</h3>
+<div class="actiongrid">
+<button data-act="move">Переместить · 1 ОД</button>
+<button data-act="explore">Исследовать · 1 ОД</button>
+<button data-act="battle">Сражаться · 1 ОД</button>
+<button data-act="recruit">Найм · 2 ОД</button>
+<button data-act="fortify">Укрепить · 2 ОД</button>
+<button data-act="heal">Лечение · 2 ОД</button>
+</div>
+<button id="endRound" style="width:100%;margin-top:8px">Завершить раунд</button>
+</section>
 
-  <section class="panel centerpanel">
-   <div class="topline"><h2>Карта Хайрула</h2><span class="tag" id="phase">Раунд 1</span></div>
-   <div class="map-scroll"><div class="map" id="map"></div></div>
-   <p class="mapnote">Нажмите на клетку, чтобы выбрать территорию. Зелёный — союзная, красный — вражеская, синий — вода.</p>
-   <h3 id="tileName">Выберите территорию</h3>
-   <p id="tileInfo" class="hint">Информация о территории появится здесь.</p>
-  </section>
+<section class="panel centerpanel">
+<div class="topline">
+<h2>Карта Хайрула</h2>
+<span class="tag" id="phase">Раунд 1</span>
+</div>
+<div class="map-scroll"><div class="map" id="map"></div></div>
+<p class="mapnote">Зелёный — союзная территория, красный — вражеская, синий — вода.</p>
+<h3 id="tileName">Выберите территорию</h3>
+<p id="tileInfo" class="hint">Информация о территории появится здесь.</p>
+</section>
 
-  <section class="panel rightpanel">
-   <h2>Хроника похода</h2>
-   <div class="log" id="log"></div>
-   <h3>Цель похода</h3>
-   <p class="hint">Соберите три духовных камня и захватите Башню Ганона. Когда Ганондорф пробудится, нажмите «Сражаться» на её территории.</p>
-   <button id="showRules" class="secondary" style="width:100%">Правила</button>
-   <button id="restart" style="width:100%;margin-top:7px;background:#65443c">Начать заново</button>
-  </section>
- </main>
- <div class="footer">Фанатский неофициальный проект. Не связан с Nintendo. Условные значки и оригинальный текст.</div>
+<section class="panel rightpanel">
+<h2>Хроника похода</h2>
+<div class="log" id="log"></div>
+<h3>Цель похода</h3>
+<p class="hint">Соберите три духовных камня и победите Ганондорфа на Башне Ганона.</p>
+<button id="showRules" class="secondary" style="width:100%">Правила</button>
+<button id="restart" style="width:100%;margin-top:7px;background:#65443c">Начать заново</button>
+</section>
+</main>
+<div class="footer">Фанатский неофициальный проект. Не связан с Nintendo.</div>
 </div>
 
 <div id="modal" class="modalback hidden">
- <div class="modal">
-  <h2 id="modalTitle"></h2>
-  <p id="modalText"></p>
-  <button id="modalOk">Продолжить</button>
- </div>
+<div class="modal">
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<button id="modalOk">Продолжить</button>
+</div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const heroes=[
- {id:'link',name:'Линк',icon:'🗡️',role:'Храбрый воин',power:3,scout:2,guard:2,skill:'Раз за раунд может перебросить кубик в бою.'},
- {id:'zelda',name:'Зельда',icon:'👑',role:'Принцесса мудрости',power:1,scout:3,guard:3,skill:'Один раз за раунд может отменить негативное событие.'},
- {id:'sheik',name:'Шейк',icon:'🥷',role:'Таинственный разведчик',power:2,scout:3,guard:2,skill:'При исследовании получает дополнительную рупию.'},
- {id:'darunia',name:'Даруния',icon:'🛡️',role:'Вождь горонов',power:3,scout:1,guard:3,skill:'В бою на союзной территории команда получает +1 к результату.'},
- {id:'impa',name:'Импа',icon:'🌙',role:'Защитница королевской семьи',power:2,scout:2,guard:3,skill:'Первую потерю сердца в каждом раунде можно отменить.'},
- {id:'ruto',name:'Руто',icon:'💧',role:'Принцесса зора',power:2,scout:3,guard:2,skill:'Исследование водных и соседних территорий приносит 1 рупию.'}
+{id:'link',name:'Линк',icon:'🗡️',role:'Храбрый воин',power:3,scout:2,guard:2,skill:'Сильный в бою'},
+{id:'zelda',name:'Зельда',icon:'👑',role:'Принцесса мудрости',power:1,scout:3,guard:3,skill:'Мудрость и защита'},
+{id:'sheik',name:'Шейк',icon:'🥷',role:'Таинственный разведчик',power:2,scout:3,guard:2,skill:'Дополнительная рупия при исследовании'},
+{id:'darunia',name:'Даруния',icon:'🛡️',role:'Вождь горонов',power:3,scout:1,guard:3,skill:'+1 в бою'},
+{id:'impa',name:'Импа',icon:'🌙',role:'Защитница королевской семьи',power:2,scout:2,guard:3,skill:'Защита от потери сердца'},
+{id:'ruto',name:'Руто',icon:'💧',role:'Принцесса зора',power:2,scout:3,guard:2,skill:'Бонус при исследовании'}
 ];
 
 const terrainNames=[
- ['Лес Кокири','forest'],['Опушка леса','forest'],['Хайрульское поле','plain'],['Северное поле','plain'],
- ['Затерянный лес','forest'],['Лесная тропа','forest'],['Ранчо Лон-Лон','plain'],['Река Хайрула','water'],['Мост Хайрула','plain'],
- ['Гора Смерти','mountain'],['Предгорья','mountain'],['Город Горонов','mountain'],['Тропа к замку','plain'],['Рынок Хайрула','plain'],['Замок Хайрул','special'],
- ['Вулканический склон','mountain'],['Пещера Додонго','mountain'],['Домен Зора','water'],['Река Зора','water'],['Озеро Хайлия','water'],
- ['Лаборатория у озера','plain'],['Долина Герудо','desert'],['Крепость Герудо','desert'],['Пустынный каньон','desert'],
- ['Храм Времени','special'],['Священный луг','forest'],['Храм Леса','special'],['Кладбище Какарико','plain'],
- ['Деревня Какарико','plain'],['Гора над деревней','mountain'],['Храм Огня','special'],['Храм Воды','special'],
- ['Колосс Пустыни','desert'],['Духовный луг','forest'],['Храм Теней','special'],['Храм Духа','special'],['Башня Ганона','special']
+['Лес Кокири','forest'],['Опушка леса','forest'],['Хайрульское поле','plain'],['Северное поле','plain'],
+['Затерянный лес','forest'],['Лесная тропа','forest'],['Ранчо Лон-Лон','plain'],['Река Хайрула','water'],['Мост Хайрула','plain'],
+['Гора Смерти','mountain'],['Предгорья','mountain'],['Город Горонов','mountain'],['Тропа к замку','plain'],['Рынок Хайрула','plain'],['Замок Хайрул','special'],
+['Вулканический склон','mountain'],['Пещера Додонго','mountain'],['Домен Зора','water'],['Река Зора','water'],['Озеро Хайлия','water'],
+['Лаборатория у озера','plain'],['Долина Герудо','desert'],['Крепость Герудо','desert'],['Пустынный каньон','desert'],
+['Храм Времени','special'],['Священный луг','forest'],['Храм Леса','special'],['Кладбище Какарико','plain'],
+['Деревня Какарико','plain'],['Гора над деревней','mountain'],['Храм Огня','special'],['Храм Воды','special'],
+['Колосс Пустыни','desert'],['Духовный луг','forest'],['Храм Теней','special'],['Храм Духа','special'],['Башня Ганона','special']
 ];
 
 const rowLengths=[4,5,6,7,6,5,4];
@@ -277,43 +280,34 @@ const tiles=[];
 let pos=0;
 
 rowLengths.forEach((len,r)=>{
- let offset=(7-len)/2;
+ const offset=(7-len)/2;
  for(let c=0;c<len;c++){
-  let [name,terrain]=terrainNames[pos];
+  const [name,terrain]=terrainNames[pos];
+  const enemies=[14,16,26,30,31,34,35,36];
   tiles.push({
    id:pos,name,terrain,r,c:c+offset,
-   owner:pos===0||pos===6?'ally':([14,16,26,30,31,34,35,36].includes(pos)?'enemy':'neutral'),
+   owner:pos===0||pos===6?'ally':enemies.includes(pos)?'enemy':'neutral',
    units:pos===0?3:0,fort:0,explored:false,stone:false,
-   threat:[14,16,26,30,31,34,35,36].includes(pos)?2:terrain==='mountain'||terrain==='desert'?1:0
+   threat:enemies.includes(pos)?2:(terrain==='mountain'||terrain==='desert'?1:0)
   });
   pos++;
  }
 });
 
 const state={
- heroes:[],players:2,round:1,ap:6,rupees:8,hearts:8,stones:0,dark:0,
- swords:4,archers:2,heavies:1,forts:0,selected:0,boss:false,bossHp:7,
- won:false,lost:false,log:[],usedImpa:false
+ heroes:[],players:2,round:1,ap:6,rupees:8,hearts:8,
+ stones:0,dark:0,swords:4,archers:2,heavies:1,forts:0,
+ selected:0,boss:false,bossHp:7,won:false,lost:false,log:[],usedImpa:false
 };
 
 const $=id=>document.getElementById(id);
-
-// ВСТАВЬТЕ URL И anon/public key СВОЕГО ПРОЕКТА SUPABASE
-const SUPABASE_URL='ВСТАВЬТЕ_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='ВСТАВЬТЕ_SUPABASE_ANON_KEY';
-
-let db=null;
-let roomChannel=null;
-let roomCode='';
-let isHost=false;
-let applyingRemote=false;
-let handlingRemote=false;
-let roomConnected=false;
+let peer=null,hostConn=null,roomConnections=new Set();
+let roomCode='',isHost=false,roomConnected=false;
+let applyingRemote=false,handlingRemote=false;
+let gameMode='online',botHeroIds=[];
 let currentScreen='roomScreen';
 
-function roomStatus(message){
- $('roomStatus').textContent=message;
-}
+function roomStatus(message){$('roomStatus').textContent=message;}
 
 function screen(id){
  ['roomScreen','selectScreen','storyScreen','rulesScreen','gameScreen'].forEach(x=>$(x).classList.add('hidden'));
@@ -323,21 +317,20 @@ function screen(id){
  if(isHost&&!applyingRemote)broadcastState();
 }
 
-function screenWithoutBroadcast(id){
- ['roomScreen','selectScreen','storyScreen','rulesScreen','gameScreen'].forEach(x=>$(x).classList.add('hidden'));
- $(id).classList.remove('hidden');
- currentScreen=id;
-}
-
 function randomRoomCode(){
  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  return Array.from({length:6},()=>chars[Math.floor(Math.random()*chars.length)]).join('');
 }
 
+function sendToConnection(conn,payload){
+ if(conn&&conn.open)conn.send(payload);
+}
+
 function broadcast(payload){
- if(roomChannel&&roomConnected){
-  roomChannel.send({type:'broadcast',event:'hyrule',payload});
- }
+ if(!roomConnected)return;
+ if(isHost){
+  for(const conn of roomConnections)sendToConnection(conn,payload);
+ }else sendToConnection(hostConn,payload);
 }
 
 function broadcastState(){
@@ -352,197 +345,237 @@ function broadcastState(){
 
 function applyRemoteState(data){
  if(!data||!data.state||!Array.isArray(data.tiles))return;
-
  applyingRemote=true;
  Object.assign(state,data.state);
-
- data.tiles.forEach((t,i)=>{
-  if(tiles[i])Object.assign(tiles[i],t);
- });
-
+ data.tiles.forEach((t,i)=>{if(tiles[i])Object.assign(tiles[i],t);});
  renderHeroCards();
  update();
-
- if(data.screen&&$(data.screen)){
-  screenWithoutBroadcast(data.screen);
- }
-
+ if(data.screen&&$(data.screen))screenWithoutBroadcast(data.screen);
  applyingRemote=false;
 }
 
-function connectRoom(code,host){
- if(
-  !window.supabase||
-  SUPABASE_URL.includes('ВСТАВЬТЕ')||
-  SUPABASE_ANON_KEY.includes('ВСТАВЬТЕ')
- ){
-  roomStatus('Supabase пока не настроен. Вставьте URL и anon/public key в начале JavaScript.');
-  return;
- }
+function screenWithoutBroadcast(id){
+ ['roomScreen','selectScreen','storyScreen','rulesScreen','gameScreen'].forEach(x=>$(x).classList.add('hidden'));
+ $(id).classList.remove('hidden');
+ currentScreen=id;
+}
 
- if(!db){
-  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- }
+function handleRoomMessage(payload){
+ if(!payload)return;
+ if(payload.type==='request_state'&&isHost){broadcastState();return;}
+ if(payload.type==='state'&&!isHost){applyRemoteState(payload);return;}
+ if(!isHost)return;
 
- roomCode=code;
- isHost=host;
- roomStatus('Подключаемся к комнате…');
-
- roomChannel=db.channel('hyrule-room-'+code,{
-  config:{
-   broadcast:{self:false},
-   presence:{key:host?'host':('guest-'+Math.random().toString(36).slice(2,8))}
-  }
- });
-
- roomChannel.on('broadcast',{event:'hyrule'},({payload})=>{
-  if(!payload)return;
-
-  if(payload.type==='request_state'&&isHost){
-   broadcastState();
-  }
-
-  if(payload.type==='state'&&!isHost){
-   applyRemoteState(payload);
-  }
-
-  if(payload.type==='tile_request'&&isHost){
+ if(payload.type==='tile_request'){
+  if(Number.isInteger(payload.id)&&tiles[payload.id]){
    state.selected=payload.id;
    update();
    broadcastState();
   }
-
-  if(payload.type==='hero_request'&&isHost){
-   const h=heroes.find(x=>x.id===payload.id);
-   if(h){
-    if(state.heroes.some(x=>x.id===h.id)){
-     state.heroes=state.heroes.filter(x=>x.id!==h.id);
-    }else if(state.heroes.length<state.players){
-     state.heroes.push(h);
-    }
-    renderHeroCards();
-    broadcastState();
-   }
-  }
-
-  if(payload.type==='stage_request'&&isHost){
-   if(payload.stage==='story'&&state.heroes.length===state.players){
-    $('storyTeam').innerHTML=state.heroes.map(h=>`${h.icon} <b>${h.name}</b>`).join(' · ');
-    screen('storyScreen');
-   }
-
-   if(payload.stage==='rules'){
-    screen('rulesScreen');
-   }
-
-   if(payload.stage==='game'&&state.heroes.length===state.players){
-    screen('gameScreen');
-    log('Поход начался! Команда защитников вступает на земли Хайрула.');
-    update();
-   }
-
+ }
+ if(payload.type==='hero_request'){
+  const h=heroes.find(x=>x.id===payload.id);
+  if(h){
+   if(state.heroes.some(x=>x.id===h.id))state.heroes=state.heroes.filter(x=>x.id!==h.id);
+   else if(state.heroes.length<state.players)state.heroes.push(h);
+   renderHeroCards();
    broadcastState();
   }
-
-  if(payload.type==='action_request'&&isHost&&!handlingRemote){
-   handlingRemote=true;
-   if(payload.action==='endRound'){
-    endRound();
-   }else{
-    action(payload.action);
-   }
-   handlingRemote=false;
-   broadcastState();
+ }
+ if(payload.type==='stage_request'){
+  if(payload.stage==='story'&&state.heroes.length===state.players){
+   $('storyTeam').innerHTML=state.heroes.map(h=>`${h.icon} <b>${h.name}</b>`).join(' · ');
+   screen('storyScreen');
   }
+  if(payload.stage==='rules')screen('rulesScreen');
+  if(payload.stage==='game'&&state.heroes.length===state.players){
+   screen('gameScreen');
+   log('Поход начался! Команда защитников вступает на земли Хайрула.');
+   update();
+  }
+  broadcastState();
+ }
+ if(payload.type==='action_request'&&!handlingRemote){
+  handlingRemote=true;
+  try{
+   if(payload.action==='endRound')endRound();
+   else if(['move','explore','recruit','fortify','heal','battle'].includes(payload.action))action(payload.action);
+  }finally{handlingRemote=false;}
+  broadcastState();
+ }
+}
+
+function setupHostConnection(conn){
+ roomConnections.add(conn);
+ conn.on('data',handleRoomMessage);
+ conn.on('close',()=>{
+  roomConnections.delete(conn);
+  $('roomPlayers').textContent=`Подключено игроков: ${roomConnections.size+1} (включая ведущего)`;
  });
+ conn.on('open',()=>{
+  conn.send({
+   type:'state',
+   state:JSON.parse(JSON.stringify(state)),
+   tiles:tiles.map(t=>({...t})),
+   screen:currentScreen
+  });
+  $('roomPlayers').textContent=`Подключено игроков: ${roomConnections.size+1} (включая ведущего)`;
+ });
+}
 
- roomChannel.subscribe(status=>{
-  if(status==='SUBSCRIBED'){
+/* Создание комнаты: код показывается сразу, ещё до подключения к серверу */
+function connectRoom(code,host){
+ if(!window.Peer){
+  roomStatus('Не удалось загрузить PeerJS. Обновите страницу и проверьте интернет.');
+  return;
+ }
+
+ gameMode='online';
+ botHeroIds=[];
+ roomCode=code;
+ isHost=host;
+
+ $('roomCodeDisplay').textContent=code;
+ $('copyRoomCode').disabled=false;
+ $('continueRoom').disabled=true;
+ $('createRoom').disabled=true;
+ $('joinRoom').disabled=true;
+
+ roomStatus(host?'Создаём комнату… Ваш код уже показан выше.':'Подключаемся к комнате…');
+
+ const peerId=host?'hyrule-'+code.toLowerCase():undefined;
+
+ try{
+  peer=new Peer(peerId,{
+   host:'0.peerjs.com',
+   port:443,
+   path:'/',
+   secure:true,
+   debug:1
+  });
+ }catch(e){
+  roomStatus('Не удалось запустить соединение. Попробуйте обновить страницу.');
+  $('createRoom').disabled=false;
+  $('joinRoom').disabled=false;
+  return;
+ }
+
+ peer.on('open',()=>{
+  if(host){
    roomConnected=true;
    $('roomCodeDisplay').textContent=code;
    $('copyRoomCode').disabled=false;
    $('continueRoom').disabled=false;
+   roomStatus('Комната создана! Отправьте код друзьям. Не закрывайте страницу.');
+   $('roomPlayers').textContent='Подключено игроков: 1 (вы — ведущий).';
+  }else{
+   roomStatus('Ищем комнату '+code+'…');
+   hostConn=peer.connect('hyrule-'+code.toLowerCase(),{reliable:true});
 
-   roomStatus(host
-    ?'Комната создана! Отправьте код друзьям. Вы — ведущий.'
-    :'Подключено к комнате. Получаем состояние игры…'
-   );
+   hostConn.on('open',()=>{
+    roomConnected=true;
+    $('roomCodeDisplay').textContent=code;
+    $('copyRoomCode').disabled=false;
+    $('continueRoom').disabled=false;
+    roomStatus('Вы подключились! Ожидаем состояние игры от ведущего.');
+    $('roomPlayers').textContent='Вы — участник комнаты.';
+    sendToConnection(hostConn,{type:'request_state'});
+   });
 
-   $('roomPlayers').textContent=host
-    ?'Вы — ведущий комнаты.'
-    :'Вы подключились как участник.';
-
-   if(!host){
-    broadcast({type:'request_state'});
-   }else{
-    broadcastState();
-   }
+   hostConn.on('data',handleRoomMessage);
+   hostConn.on('close',()=>{
+    roomConnected=false;
+    roomStatus('Соединение с ведущим потеряно.');
+   });
+   hostConn.on('error',()=>{
+    roomStatus('Не удалось подключиться. Проверьте код и убедитесь, что ведущий в игре.');
+   });
   }
+ });
 
-  if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
-   roomConnected=false;
-   roomStatus('Ошибка подключения. Проверьте Supabase и код комнаты.');
-  }
+ if(host)peer.on('connection',setupHostConnection);
+
+ peer.on('error',err=>{
+  roomConnected=false;
+  $('createRoom').disabled=false;
+  $('joinRoom').disabled=false;
+
+  let msg='Не удалось подключиться к серверу соединения. Попробуйте позже.';
+  if(err.type==='unavailable-id')msg='Этот код уже занят. Создайте комнату ещё раз.';
+  if(err.type==='peer-unavailable')msg='Комната не найдена. Проверьте код и попросите ведущего открыть игру.';
+  roomStatus(msg);
  });
 }
 
-$('createRoom').onclick=()=>{
- connectRoom(randomRoomCode(),true);
-};
+$('createRoom').onclick=()=>connectRoom(randomRoomCode(),true);
 
 $('joinRoom').onclick=()=>{
  const code=$('joinCode').value.trim().toUpperCase();
-
  if(!/^[A-Z0-9]{6}$/.test(code)){
   roomStatus('Введите код из 6 букв или цифр.');
   return;
  }
-
  connectRoom(code,false);
 };
 
+$('playBots').onclick=()=>{
+ gameMode='bots';
+ botHeroIds=[];
+ if(peer){try{peer.destroy();}catch(e){}peer=null;}
+ hostConn=null;
+ roomConnections.clear();
+ roomConnected=false;
+ isHost=false;
+ roomCode='';
+ state.heroes=[];
+ state.players=2;
+ $('playerCount').value='2';
+ $('playerCountWrap').classList.add('hidden');
+ $('selectionHint').textContent='Выберите одного героя. Второго героя-компаньона выберет компьютер.';
+ renderHeroCards();
+ screen('selectScreen');
+};
+
 $('copyRoomCode').onclick=()=>{
- if(roomCode&&navigator.clipboard){
+ if(!roomCode)return;
+ if(navigator.clipboard){
   navigator.clipboard.writeText(roomCode)
    .then(()=>roomStatus('Код скопирован! Отправьте его друзьям.'))
-   .catch(()=>roomStatus('Не удалось скопировать. Код: '+roomCode));
+   .catch(()=>roomStatus('Не удалось скопировать. Ваш код: '+roomCode));
  }else{
-  roomStatus('Код комнаты: '+roomCode);
+  roomStatus('Ваш код комнаты: '+roomCode);
  }
 };
 
 $('continueRoom').onclick=()=>{
  if(!roomConnected)return;
+ gameMode='online';
+ $('playerCountWrap').classList.remove('hidden');
+ $('selectionHint').textContent='Выберите от 2 до 4 разных персонажей.';
  screen('selectScreen');
 };
 
 function renderHeroCards(){
- let grid=$('heroGrid');
-
+ const grid=$('heroGrid');
  grid.innerHTML=heroes.map(h=>`
   <div class="hero-card ${state.heroes.some(x=>x.id===h.id)?'selected':''}" data-id="${h.id}">
    <div class="hero-portrait">${h.icon}</div>
    <h3>${h.name}</h3>
-   <small>
-    ${h.role}<br>
-    Сила ${h.power} · Разведка ${h.scout} · Защита ${h.guard}<br>
-    ${h.skill}
-   </small>
+   <small>${h.role}<br>Сила ${h.power} · Разведка ${h.scout} · Защита ${h.guard}<br>${h.skill}</small>
   </div>
  `).join('');
 
  grid.querySelectorAll('.hero-card').forEach(card=>{
   card.onclick=()=>{
-   if(roomChannel&&!isHost){
+   if(peer&&!isHost){
     broadcast({type:'hero_request',id:card.dataset.id});
     return;
    }
 
-   let h=heroes.find(x=>x.id===card.dataset.id);
-
+   const h=heroes.find(x=>x.id===card.dataset.id);
    if(state.heroes.some(x=>x.id===h.id)){
     state.heroes=state.heroes.filter(x=>x.id!==h.id);
-   }else if(state.heroes.length<state.players){
+   }else if(state.heroes.length<(gameMode==='bots'?1:state.players)){
     state.heroes.push(h);
    }
 
@@ -553,11 +586,10 @@ function renderHeroCards(){
 }
 
 $('playerCount').onchange=()=>{
- if(roomChannel&&!isHost){
+ if(gameMode==='bots'||(peer&&!isHost)){
   $('playerCount').value=state.players;
   return;
  }
-
  state.players=+$('playerCount').value;
  state.heroes=[];
  renderHeroCards();
@@ -565,27 +597,41 @@ $('playerCount').onchange=()=>{
 };
 
 $('toStory').onclick=()=>{
- if(roomChannel&&!isHost){
+ if(peer&&!isHost){
   broadcast({type:'stage_request',stage:'story'});
   return;
  }
 
- if(state.heroes.length!==state.players){
+ if(gameMode==='bots'){
+  if(state.heroes.length!==1){
+   alert('Сначала выберите одного героя.');
+   return;
+  }
+
+  const available=heroes.filter(h=>!state.heroes.some(x=>x.id===h.id));
+  const bot=available.sort((a,b)=>(b.power+b.scout+b.guard)-(a.power+a.scout+a.guard))[0];
+  state.heroes.push(bot);
+  botHeroIds=[bot.id];
+  log(`Ваш бот-напарник — ${bot.name}. Он будет помогать команде.`);
+ }else if(state.heroes.length!==state.players){
   alert('Выберите ровно столько героев, сколько игроков.');
   return;
  }
 
- $('storyTeam').innerHTML=state.heroes.map(h=>`${h.icon} <b>${h.name}</b>`).join(' · ');
+ $('storyTeam').innerHTML=state.heroes.map(h=>
+  `${h.icon} <b>${h.name}</b>${botHeroIds.includes(h.id)?' <small>(БОТ)</small>':''}`
+ ).join(' · ');
+
  screen('storyScreen');
 };
 
 $('backToSelect').onclick=()=>{
- if(roomChannel&&!isHost)return;
+ if(peer&&!isHost)return;
  screen('selectScreen');
 };
 
 $('toRules').onclick=()=>{
- if(roomChannel&&!isHost){
+ if(peer&&!isHost){
   broadcast({type:'stage_request',stage:'rules'});
   return;
  }
@@ -593,7 +639,7 @@ $('toRules').onclick=()=>{
 };
 
 $('backToStory').onclick=()=>{
- if(roomChannel&&!isHost)return;
+ if(peer&&!isHost)return;
  screen('storyScreen');
 };
 
@@ -608,9 +654,7 @@ function modal(title,text){
  $('modal').classList.remove('hidden');
 }
 
-$('modalOk').onclick=()=>{
- $('modal').classList.add('hidden');
-};
+$('modalOk').onclick=()=>$('modal').classList.add('hidden');
 
 function tileNeighbors(a,b){
  let dr=b.r-a.r,dc=b.c-a.c;
@@ -618,41 +662,27 @@ function tileNeighbors(a,b){
 }
 
 function terrainIcon(t){
- return {
-  forest:'🌲',
-  plain:'🌾',
-  mountain:'⛰️',
-  water:'🌊',
-  desert:'🏜️',
-  special:'🏛️'
- }[t];
+ return {forest:'🌲',plain:'🌾',mountain:'⛰️',water:'🌊',desert:'🏜️',special:'🏛️'}[t];
 }
 
 function drawMap(){
- let map=$('map');
+ const map=$('map');
  map.innerHTML='';
 
  rowLengths.forEach((len,r)=>{
-  let row=document.createElement('div');
+  const row=document.createElement('div');
   row.className='hexrow';
 
   tiles.filter(t=>t.r===r).forEach(t=>{
-   let b=document.createElement('button');
-
+   const b=document.createElement('button');
    b.className=`tile ${t.owner} ${t.terrain} ${t.id===state.selected?'chosen':''}`;
-
-   b.innerHTML=`
-    <span>${terrainIcon(t.terrain)}</span>
-    ${t.name}
-    <small>${t.units?'⚔'+t.units:''} ${t.fort?'◆':''} ${t.stone?'💎':''}</small>
-   `;
+   b.innerHTML=`<span>${terrainIcon(t.terrain)}</span>${t.name}<small>${t.units?'⚔'+t.units:''} ${t.fort?'◆':''} ${t.stone?'💎':''}</small>`;
 
    b.onclick=()=>{
-    if(roomChannel&&!isHost){
+    if(peer&&!isHost){
      broadcast({type:'tile_request',id:t.id});
      return;
     }
-
     state.selected=t.id;
     update();
     broadcastState();
@@ -676,28 +706,25 @@ function update(){
 
  $('teamPanel').innerHTML=state.heroes.map(h=>`
   <div class="teamitem">
-   ${h.icon} <b>${h.name}</b><br>
-   <span class="hint">Сила ${h.power} · Разведка ${h.scout} · Защита ${h.guard}</span>
+   ${h.icon} <b>${h.name}</b>
+   ${botHeroIds.includes(h.id)?'<span class="tag">БОТ</span>':''}
+   <br><span class="hint">Сила ${h.power} · Разведка ${h.scout} · Защита ${h.guard}</span>
   </div>
  `).join('');
 
- let t=tiles[state.selected];
-
+ const t=tiles[state.selected];
  $('tileName').textContent=t.name;
- $('tileInfo').textContent=
-  `Местность: ${t.terrain} · Контроль: ${t.owner==='ally'?'союзники':t.owner==='enemy'?'враги':'нейтральная'} · Угроза: ${t.threat} · Отряды: ${t.units} · ${t.explored?'Исследовано':'Не исследовано'}${t.stone?' · Камень найден':''}`;
+ $('tileInfo').textContent=`Местность: ${t.terrain} · Контроль: ${t.owner==='ally'?'союзники':t.owner==='enemy'?'враги':'нейтральная'} · Угроза: ${t.threat} · Отряды: ${t.units} · ${t.explored?'Исследовано':'Не исследовано'}${t.stone?' · Камень найден':''}`;
 
  drawMap();
 
  document.querySelectorAll('[data-act]').forEach(b=>{
-  let a=b.dataset.act;
-  let cost=['recruit','fortify','heal'].includes(a)?2:1;
+  const a=b.dataset.act;
+  const cost=['recruit','fortify','heal'].includes(a)?2:1;
   b.disabled=state.ap<cost||state.won||state.lost;
  });
 
- if(isHost&&!applyingRemote){
-  broadcastState();
- }
+ if(isHost&&!applyingRemote)broadcastState();
 }
 
 function spend(n){
@@ -709,26 +736,20 @@ function spend(n){
  return true;
 }
 
-function selected(){
- return tiles[state.selected];
-}
+function selected(){return tiles[state.selected];}
 
 function action(a){
- if(roomChannel&&!isHost&&!handlingRemote){
+ if(peer&&!isHost&&!handlingRemote){
   broadcast({type:'action_request',action:a});
   return;
  }
 
  if(state.won||state.lost)return;
 
- let t=selected();
- let cost=['recruit','fortify','heal'].includes(a)?2:1;
+ const t=selected();
+ const cost=['recruit','fortify','heal'].includes(a)?2:1;
 
- if(
-  a==='recruit'&&state.rupees<3||
-  a==='fortify'&&state.rupees<2||
-  a==='heal'&&state.rupees<2
- ){
+ if((a==='recruit'&&state.rupees<3)||(a==='fortify'&&state.rupees<2)||(a==='heal'&&state.rupees<2)){
   modal('Не хватает рупий','Соберите больше рупий, чтобы выполнить это действие.');
   return;
  }
@@ -736,27 +757,25 @@ function action(a){
  if(!spend(cost))return;
 
  if(a==='move'){
-  let from=tiles.find(x=>x.owner==='ally'&&x.units>0);
-
+  const from=tiles.find(x=>x.owner==='ally'&&x.units>0);
   if(!from){
    state.ap++;
    modal('Нет отряда','На союзных территориях нет отрядов для перемещения.');
    return;
   }
-
   if(t.terrain==='water'||t.owner==='ally'||!tileNeighbors(from,t)){
    state.ap++;
-   modal('Нельзя переместиться','Выберите соседнюю сухопутную территорию, которая ещё не находится под вашим контролем.');
+   modal('Нельзя переместиться','Выберите соседнюю сухопутную территорию.');
    return;
   }
-
   from.units--;
   t.units++;
   t.owner='ally';
   t.threat=Math.max(0,t.threat-1);
   log(`Отряд перешёл на территорию «${t.name}».`);
+ }
 
- }else if(a==='explore'){
+ else if(a==='explore'){
   if(t.explored){
    state.ap++;
    modal('Уже исследовано','Выберите другую территорию.');
@@ -764,44 +783,45 @@ function action(a){
   }
 
   t.explored=true;
-  let scout=Math.max(...state.heroes.map(h=>h.scout));
-  let chance=.35+scout*.12;
+  const scout=Math.max(...state.heroes.map(h=>h.scout));
+  const chance=.35+scout*.12;
 
-  if(
-   (t.terrain==='special'||t.terrain==='forest'||t.terrain==='mountain')&&
-   Math.random()<chance&&state.stones<3
-  ){
+  if(['special','forest','mountain'].includes(t.terrain)&&Math.random()<chance&&state.stones<3){
    state.stones++;
    t.stone=true;
    log(`Найден духовный камень на территории «${t.name}»!`);
   }else{
    state.rupees+=2;
    if(state.heroes.some(h=>h.id==='sheik'))state.rupees++;
-   log(`Исследование «${t.name}»: команда нашла ${state.heroes.some(h=>h.id==='sheik')?'3':'2'} рупии.`);
+   log(`Исследование «${t.name}»: команда нашла рупии.`);
   }
 
   if(state.stones>=3&&!state.boss)wakeBoss();
+ }
 
- }else if(a==='recruit'){
+ else if(a==='recruit'){
   state.rupees-=3;
   state.swords+=2;
   t.units+=2;
   t.owner='ally';
   log(`Наняты 2 мечника на территории «${t.name}».`);
+ }
 
- }else if(a==='fortify'){
+ else if(a==='fortify'){
   state.rupees-=2;
   t.fort++;
   state.forts++;
   t.owner='ally';
   log(`На территории «${t.name}» построено укрепление.`);
+ }
 
- }else if(a==='heal'){
+ else if(a==='heal'){
   state.rupees-=2;
   state.hearts=Math.min(8,state.hearts+1);
   log('Команда восстановила 1 сердце.');
+ }
 
- }else if(a==='battle'){
+ else if(a==='battle'){
   if(state.boss&&t.id===36){
    finalBattle();
    return;
@@ -813,12 +833,12 @@ function action(a){
    return;
   }
 
-  let hero=state.heroes.reduce((best,h)=>h.power>best.power?h:best,state.heroes[0]);
-  let roll=1+Math.floor(Math.random()*6);
-  let army=Math.floor(state.swords/3)+Math.floor(state.archers/2)+state.heavies*2;
-  let bonus=state.heroes.some(h=>h.id==='darunia'&&t.owner==='ally')?1:0;
-  let score=roll+hero.power+army+bonus;
-  let defense=4+t.threat+(t.fort?2:0);
+  const hero=state.heroes.reduce((best,h)=>h.power>best.power?h:best,state.heroes[0]);
+  const roll=1+Math.floor(Math.random()*6);
+  const army=Math.floor(state.swords/3)+Math.floor(state.archers/2)+state.heavies*2;
+  const bonus=state.heroes.some(h=>h.id==='darunia'&&t.owner==='ally')?1:0;
+  const score=roll+hero.power+army+bonus;
+  const defense=4+t.threat+(t.fort?2:0);
 
   if(score>=defense){
    t.owner='ally';
@@ -827,7 +847,7 @@ function action(a){
    state.rupees++;
    log(`Победа в битве за «${t.name}»! Итог ${score} против ${defense}.`);
   }else{
-   let saved=state.heroes.some(h=>h.id==='impa')&&!state.usedImpa;
+   const saved=state.heroes.some(h=>h.id==='impa')&&!state.usedImpa;
    if(saved)state.usedImpa=true;
    else state.hearts=Math.max(0,state.hearts-1);
    state.dark++;
@@ -841,8 +861,8 @@ function action(a){
 
 function wakeBoss(){
  state.boss=true;
- log('Ганондорф пробудился: собраны все три духовных камня!');
- modal('Ганондорф пробудился','Теперь направляйтесь к Башне Ганона и нажмите «Сражаться» на её территории.');
+ log('Ганондорф пробудился!');
+ modal('Ганондорф пробудился','Направляйтесь к Башне Ганона и нажмите «Сражаться».');
 }
 
 function finalBattle(){
@@ -852,23 +872,22 @@ function finalBattle(){
   return;
  }
 
- let power=state.heroes.reduce((s,h)=>s+h.power,0);
- let roll=1+Math.floor(Math.random()*6);
- let score=roll+power+Math.floor((state.swords+state.archers+state.heavies)/3);
- let damage=score>=13?3:score>=9?2:1;
+ const power=state.heroes.reduce((s,h)=>s+h.power,0);
+ const roll=1+Math.floor(Math.random()*6);
+ const score=roll+power+Math.floor((state.swords+state.archers+state.heavies)/3);
+ const damage=score>=13?3:score>=9?2:1;
 
  state.bossHp-=damage;
  log(`Финальная битва: сила команды ${score}. Ганондорф теряет ${damage} силы.`);
 
  if(state.bossHp<=0){
   state.won=true;
-  modal('ПОБЕДА! Хайрул спасён!','Ганондорф побеждён. Народы Хайрула снова могут жить в мире. Вы прошли игру!');
+  modal('ПОБЕДА! Хайрул спасён!','Ганондорф побеждён. Вы прошли игру!');
  }else{
-  let saved=state.heroes.some(h=>h.id==='impa')&&!state.usedImpa;
+  const saved=state.heroes.some(h=>h.id==='impa')&&!state.usedImpa;
   if(saved)state.usedImpa=true;
   else state.hearts--;
-
-  modal('Битва продолжается',`У Ганондорфа осталось ${state.bossHp} силы. Команда должна продолжать сражение. ${saved?'Импа защитила вас от потери сердца.':'Команда потеряла 1 сердце.'}`);
+  modal('Битва продолжается',`У Ганондорфа осталось ${state.bossHp} силы.`);
  }
 
  checkEnd();
@@ -885,17 +904,45 @@ const events=[
  ['Знамение мудрецов','Если исследован храм, команда получает 1 рупию.']
 ];
 
+function runBotTurn(){
+ if(gameMode!=='bots'||state.won||state.lost)return;
+
+ let turns=0;
+
+ while(state.ap>0&&turns<2){
+  const target=tiles
+   .filter(t=>!t.explored)
+   .sort((a,b)=>{
+    const score=t=>({special:4,forest:3,mountain:2,plain:1,water:0,desert:1}[t.terrain]||0);
+    return score(b)-score(a);
+   })[0];
+
+  if(!target)break;
+
+  state.selected=target.id;
+  log(`Бот ${state.heroes.find(h=>botHeroIds.includes(h.id))?.name||'напарник'} исследует «${target.name}».`);
+  action('explore');
+  turns++;
+
+  if(state.stones>=3||state.won||state.lost)break;
+ }
+
+ if(turns===0)log('Бот не нашёл доступного действия и пропускает ход.');
+}
+
 function endRound(){
- if(roomChannel&&!isHost&&!handlingRemote){
+ if(peer&&!isHost&&!handlingRemote){
   broadcast({type:'action_request',action:'endRound'});
   return;
  }
 
  if(state.won||state.lost)return;
 
+ if(gameMode==='bots')runBotTurn();
+
  state.rupees++;
 
- let e=events[Math.floor(Math.random()*events.length)];
+ const e=events[Math.floor(Math.random()*events.length)];
  log(`Событие: ${e[0]}. ${e[1]}`);
 
  if(e[0]==='Торговцы')state.rupees+=2;
@@ -907,15 +954,8 @@ function endRound(){
  }
 
  if(e[0]==='Туман тьмы')state.dark++;
-
- if(e[0]==='Помощь жителей'){
-  state.rupees++;
-  state.swords++;
- }
-
- if(e[0]==='Знамение мудрецов'&&tiles.some(t=>t.explored&&t.terrain==='special')){
-  state.rupees++;
- }
+ if(e[0]==='Помощь жителей'){state.rupees++;state.swords++;}
+ if(e[0]==='Знамение мудрецов'&&tiles.some(t=>t.explored&&t.terrain==='special'))state.rupees++;
 
  state.round++;
  state.ap=6;
@@ -935,7 +975,7 @@ function checkEnd(){
 }
 
 $('startGame').onclick=()=>{
- if(roomChannel&&!isHost){
+ if(peer&&!isHost){
   broadcast({type:'stage_request',stage:'game'});
   return;
  }
@@ -958,15 +998,13 @@ document.querySelectorAll('[data-act]').forEach(b=>{
 $('endRound').onclick=endRound;
 
 $('showRules').onclick=()=>{
- modal('Краткие правила','За раунд доступно 6 ОД. Перемещение, исследование и бой стоят 1 ОД. Найм, укрепление и лечение стоят 2 ОД. Найм стоит 3 рупии, укрепление и лечение — 2 рупии. Соберите 3 духовных камня и победите Ганондорфа на Башне Ганона. Поражение наступает при 0 сердец или 10 тьмы.');
+ modal('Краткие правила','За раунд доступно 6 ОД. Перемещение, исследование и бой стоят 1 ОД. Найм, укрепление и лечение стоят 2 ОД. Соберите 3 духовных камня и победите Ганондорфа на Башне Ганона.');
 };
 
-$('restart').onclick=()=>{
- location.reload();
-};
+$('modalOk').onclick=()=>$('modal').classList.add('hidden');
+$('restart').onclick=()=>location.reload();
 
 renderHeroCards();
 </script>
 </body>
 </html>
-
